@@ -5,8 +5,13 @@
   color: white;
   padding: 1rem;
   cursor: pointer;
-  filter: drop-shadow(0px 6px 3px #00000030);
+  filter: drop-shadow(0px 6px 3px #00000030);  
 }
+  .AddLotteryButton--BottomRight{
+    position: absolute;
+    bottom: 2rem;
+    right: 1rem;
+  }
 .AddLotteryButton__Icon {
     margin-right: 0.5rem;
     font-size: 2rem;

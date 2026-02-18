@@ -6,7 +6,7 @@ interface Props {
 
 function AddLotteryButton({ onClick}: Props) {
   return (
-    <button className="AddLotteryButton" onClick={e => onClick(e)}>
+    <button className="AddLotteryButton AddLotteryButton--BottomRight" onClick={e => onClick(e)}>
       <span className="AddLotteryButton__Icon">+</span>
       <span className="AddLotteryButton__Text">Add Lottery</span>
     </button>
