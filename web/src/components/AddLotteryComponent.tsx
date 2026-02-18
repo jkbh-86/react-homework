@@ -22,12 +22,12 @@ function AddLotteryComponent () {
     const CloseAddLotteryModal = (e: any) => {
         if (isLottery(e)) {
             console.log("Closing modal after lottery added", e);
+            ShowNotification(`${lotteryAddedText}: ${e.name}`);
         } else {
             console.log("Closing add lottery modal", e);
         }
         
-        setLotteryModalOpen(false);
-        ShowNotification(`${lotteryAddedText}: ${e.name}`);
+        setLotteryModalOpen(false);        
     }
 
     const ShowNotification = (text: string) => {
