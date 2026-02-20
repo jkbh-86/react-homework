@@ -5,3 +5,9 @@ export interface Lottery {
     status: string | null;
     type: string | null;
 }
+
+export interface LotteryRegistration {
+    lotteryId: string | null;
+    registrantName: string | null;
+    registrationSuccessful: boolean;
+}

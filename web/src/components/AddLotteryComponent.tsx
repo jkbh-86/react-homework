@@ -1,59 +1,75 @@
 import { useState } from "react";
-import { ToastContainer, toast, Flip } from 'react-toastify';
-import AddLotteryButton from './AddLotteryButton'
+import Snackbar from '@mui/material/Snackbar';
+import Slide from '@mui/material/Slide';
+import type { TransitionProps } from "@mui/material/transitions";
+
 import AddLotteryModal from './AddLotteryModal'
 import { isLottery } from '../util/guards';
 import '../styles/Notification.css'
 
-/** 
- * Wrapper component to enable triggering modal opening on button click 
- * Using react-toastify for notification component: https://fkhadra.github.io/react-toastify/introduction/#make-it-yours
- */ 
-function AddLotteryComponent () {
-    const [lotteryModalOpen, setLotteryModalOpen] = useState(false);
-    const lotteryAddedText = 'New lottery created';
-    const notificationDelay = 3000;
+interface Props {
+    isOpen: boolean,
+    onLotteryAdded: () => void,    
+    onClose: () => void;
+}
 
-    const OpenAddLotteryModal = (e: any) => {
-        console.log("Opening add lottery modal", e);
-        setLotteryModalOpen(true);
-    }
+function AddLotteryComponent ({isOpen, onLotteryAdded, onClose}: Props) {
+    const [notification, setNotification] = useState<{
+        open: boolean,
+        message: string,
+        duration: number,
+        Transition: React.ComponentType<
+            TransitionProps & {
+                children: React.ReactElement<any, any>;
+            }
+        >;
+    }>({
+        open: false,
+        message: '',
+        duration: 2000,
+        Transition: Slide,
+    });
+    
+    const lotteryAddedText = 'New lottery created';    
 
     const CloseAddLotteryModal = (e: any) => {
         if (isLottery(e)) {
             console.log("Closing modal after lottery added", e);
             ShowNotification(`${lotteryAddedText}: ${e.name}`);
+            onLotteryAdded();
         } else {
             console.log("Closing add lottery modal", e);
         }
         
-        setLotteryModalOpen(false);        
+        onClose();
     }
 
     const ShowNotification = (text: string) => {
-        toast(text, {
-            className: 'Notification'
+        setNotification({
+            ...notification,
+            open: true,
+            message: text,
+        });
+    }
+
+    const CloseNotification = () => {
+        setNotification({
+            ...notification,
+            open: false,
         });
     }
 
     return (
         <>
-            <AddLotteryButton 
-                onClick={OpenAddLotteryModal}/>
             <AddLotteryModal
-                open={lotteryModalOpen}
+                open={isOpen}
                 onClose={CloseAddLotteryModal}/>
-            <ToastContainer
-                position="bottom-left"
-                autoClose={notificationDelay}
-                newestOnTop
-                closeOnClick
-                closeButton={false}                
-                rtl={false}
-                pauseOnFocusLoss
-                theme="dark"
-                transition={Flip}
-            />
+            <Snackbar
+                open={notification.open}
+                autoHideDuration={notification.duration}
+                onClose={CloseNotification}
+                slots={{ transition: notification.Transition }}
+                message={notification.message}/>
         </>
     );
 }

@@ -1,4 +1,4 @@
-.AddLotteryForm {
+.LotteryForm {
     text-align: left;
     width: 100%;
     max-width: 400px;
@@ -7,25 +7,25 @@
     filter: drop-shadow(0px 2px 10px #00000030);
 }
 
-.AddLotteryForm__Title {
+.LotteryForm__Title {
     padding: 0;
     margin: 0;
     margin-bottom: 1rem;
     font-weight: 500;
 }
 
-.AddLotteryForm__InputContainer {
+.LotteryForm__InputContainer {
     position: relative;
     color: #707070;
     border-color: #b9b9b9;
     margin-bottom: 1rem;
 }
-    .AddLotteryForm__InputContainer--Error {
+    .LotteryForm__InputContainer--Error {
         color: #d22f2f;
         border-color: #d22f2f;
     }
 
-    .AddLotteryForm__Input {
+    .LotteryForm__Input {
     border: none;
     width: 100%;
     margin-top: 2rem;
@@ -36,24 +36,24 @@
     font-size: 1rem;
 }
 
-.AddLotteryForm__Label {
+.LotteryForm__Label {
     font-weight: 500;
     font-size: 1rem;
     
 }
-    .AddLotteryForm__Label--Floating {
+    .LotteryForm__Label--Floating {
         position: absolute;
         pointer-events: none;
         top: 2rem;
         transition: 0.2s ease all;
     }
-    .AddLotteryForm__Input:focus ~ .AddLotteryForm__Label--Floating,
-    .AddLotteryForm__Input:not(:placeholder-shown) ~ .AddLotteryForm__Label--Floating {
+    .LotteryForm__Input:focus ~ .LotteryForm__Label--Floating,
+    .LotteryForm__Input:not(:placeholder-shown) ~ .LotteryForm__Label--Floating {
         top: 0.5rem;
         font-size: small;
     }
 
-Button.AddLotteryForm__SubmitButton {
+Button.LotteryForm__SubmitButton {
     background-color: #1975d3;
     color: white;
     border: none;
@@ -66,7 +66,7 @@ Button.AddLotteryForm__SubmitButton {
     font-weight: 800;
     margin-top: 1rem;
 }
-Button.AddLotteryForm__SubmitButton:disabled {
+Button.LotteryForm__SubmitButton:disabled {
     background-color: #e3e3e3;
     color: #c1c1c1;
 }
